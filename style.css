@@ -1,0 +1,493 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html{
+    height: 100%;
+    scroll-behavior: smooth;
+}
+
+body{
+    width: 100%;
+    height: 100%;
+    background-color: black;
+}
+
+.container{
+    width: 100%;
+    height: 100vh;
+    background-image: url(midias/background.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+
+header{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2% 13%;
+    position: fixed;
+    background-color: black;
+    z-index: 100;
+}
+
+.nav{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25%;
+    
+}
+
+li{
+    list-style: none;
+}
+
+li a {
+    text-decoration: none;
+    color: white;
+    font-size: 17px;
+    position: relative; /* Necessário para posicionar o "peixe" */
+    padding-bottom: 5px;
+    transition: color 0.3s ease;
+}
+
+li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%; /* Começa exatamente no meio do texto */
+    width: 0;  /* Começa com tamanho zero */
+    height: 2px;
+    background-color: #00A79E; /* A cor oficial que você definiu */
+    transition: all 0.3s ease-in-out;
+    transform: translateX(-50%); /* Garante que ela expanda para os dois lados por igual */
+}
+
+li a:hover{
+    color: #00A79E;
+}
+
+li a:hover::after {
+    width: 100%; /* Expande até cobrir toda a largura do texto */
+}
+
+/* =-=-=-=-=-=-=-=- FONTESS =-=-=-=-=-=-=-=-= */
+
+h1, .titulo-hype {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px; 
+
+    text-transform: uppercase;
+    color: white;
+}
+
+p, body {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #333333;
+}
+
+
+/* =-=-=-=-=-=- nav =-=-=-=-=-=- */
+
+.logo{
+    max-width: 170px;
+}
+
+.btn-header a{
+    text-decoration: none;
+    color: #FFFF;
+}
+.btn-header{
+    width: 13%;
+    height: auto;
+    font-size: 16px;
+    padding: 1%;
+    background-color: #00A79E;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px; 
+    text-transform: uppercase;
+    transition: ease-in-out all 0.2s;
+    text-decoration: none;
+}
+
+.btn-header:hover{
+    background-color: #00a79fce;
+}
+
+/* =-=-=-=-=- hero section (Ajuste de Posicionamento) =-=-=-=--=-=- */
+
+.hero-section {
+    width: 100%;
+    height: 100vh; 
+    display: flex;
+    position: relative;
+    align-items: flex-end; 
+    justify-content: center; 
+    padding-bottom: 30px; 
+}
+
+.box-hero-section {
+    width: 100%;
+    height: 100vh; 
+    
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    cursor: pointer;
+    z-index: 10;
+    
+}
+
+.scroll-text {
+    color: #FFFF;
+    font-family: 'Space Grotesk', sans-serif;
+    text-transform: uppercase;
+    font-size: 18px;
+    letter-spacing: 4px;
+    font-weight: 500;
+    margin-bottom: 10%;
+    text-shadow: 10px 20px 40px rgba(0, 0, 0, 0.8); /* Sombra escura para ler sobre a barba/roupa */
+}
+
+.seta {
+    color: #00A79E;
+    font-size: 57px;
+    display: inline-block;
+    line-height: 1;
+    animation: bounce 2s infinite;
+    text-shadow: 0px 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+/* Animação suave de pulo */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-8px); }
+    60% { transform: translateY(-4px); }
+}
+
+/* SOBRE / HISTORIA */
+
+.About-section{
+    width: 100%;
+    height: 100vh;
+    padding: 35% 0%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-container{
+    width: 75%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.about-container .titulo-hype{
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px; 
+    text-transform: uppercase;
+    font-size: 43px;
+    color: white;
+}
+
+.about-container p{
+    font-size: 24px;
+    color: white;
+    margin: 2% 0%;
+}
+
+.decorative-line{
+    height: 3px;
+    width: 15%;
+    margin: 3% 0%;
+    background-color: #00A79E;
+}
+
+
+.img-container{
+    width: 100%;
+    height: 30rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 3%;
+}
+.img-container img{
+    max-width: 70%;
+    border-radius: 15px;
+    transition: ease-in-out all 0.2s;
+}
+
+.img-container img:hover{
+    box-shadow: 10px 10px 0px #00A79E;
+}
+
+/* ELENCO SECTION */
+
+.elenco-section{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3%;
+}
+
+.elenco-container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 5%;
+}
+
+.elenco-container p{
+    color: #00A79E;
+}
+
+.cards-container{
+    width: 100%;
+    display: flex;
+    flex-direction: line;
+    justify-content: space-between;
+    align-items: center;
+    margin: 3% 0%;
+}
+
+.imgs-cards{
+    max-width: 300px;
+    border-radius: 15px;
+}
+
+.card-atores{
+    display: flex;
+    align-items: center;
+    justify-self: center;
+    flex-direction: column;
+}
+
+.card-atores img{
+    transition: ease-in-out all 0.2s;
+}
+
+.card-atores img:hover{
+    box-shadow: 10px 10px 0px #00A79E;
+    transform: translateY(-15px);
+}
+
+.card-atores h2{
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    padding-top: 2%;
+    letter-spacing: 2px; 
+    text-transform: uppercase;
+    font-size: 23px;
+    color: white;
+}
+
+.card-atores {
+    transition: transform 0.3s ease;
+}
+
+.card-atores:hover {
+    transform: translateY(-10px);
+}
+
+
+/* SECTION TRAILER */
+
+.trailer-section{
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3% 0%;
+}
+
+.trailer-container{
+    width: 80%;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.video-wrapper {
+    position: relative;
+    max-width: 1000px;
+    aspect-ratio: 16 / 9;
+    border-radius: 15px;
+    overflow: hidden;
+    background-color: #000;
+    box-shadow: 0 0 30px rgba(0, 167, 158, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+}
+
+/* Efeito de destaque no trailer ao passar o mouse */
+.video-wrapper:hover {
+    box-shadow: 0 0 50px rgba(0, 167, 158, 0.4);
+    transition: 0.5s;
+}
+
+/* footer */
+
+footer{
+    display: flex;
+    align-items: center;
+    justify-content:center;
+    flex-direction: line;
+    padding: 3% 3%;
+}
+
+footer p{
+    color: #ffffffb7;
+}
+
+.img-footer{
+    width: 10%;
+}
+
+.img-icone{
+    width: 50px;
+}
+
+/* =-=-=-=-=- RESPONSIVIDADE (MOBILE) =-=-=-=-=-= */
+
+@media (max-width: 768px) {
+    /* Header e Navegação */
+    header {
+        padding: 5% 5%;
+        flex-direction: column; /* Empilha logo, nav e botão */
+        gap: 15px;
+        position: absolute;
+    }
+
+    .nav {
+        gap: 15px;
+    }
+
+    .nav ul li a {
+        font-size: 14px;
+    }
+
+    .btn-header {
+        width: 60%; /* Botão maior para facilitar o clique no touch */
+        padding: 3%;
+    }  
+
+
+    .decoracao-info{
+        margin-bottom: 2rem;
+    }
+    .scroll-text{
+        font-size: 1rem;
+    }
+
+    .seta{
+        display: none;
+    }
+
+    /* Seção Sobre */
+    .About-section {
+        height: auto;
+        padding: 100px 5%;
+    }
+
+    .about-container {
+        width: 100%;
+    }
+
+    .about-container .titulo-hype {
+        font-size: 32px;
+        text-align: center;
+    }
+
+    .about-container p {
+        font-size: 18px;
+        text-align: center;
+    }
+
+    .img-container {
+        height: auto;
+    }
+
+    .img-container img {
+        max-width: 100%;
+    }
+
+    /* Elenco (Onde a mágica acontece) */
+    .elenco-section {
+        height: auto;
+        padding: 50px 5%;
+    }
+
+    .cards-container {
+        flex-direction: column; /* Transforma a linha em coluna */
+        gap: 30px;
+    }
+
+    .imgs-cards {
+        max-width: 100%; /* Imagens ocupam a largura disponível */
+    }
+
+    /* Trailer */
+    .trailer-section {
+        min-height: auto;
+        padding: 50px 5%;
+    }
+
+    .trailer-container {
+        width: 100%;
+    }
+
+    .video-wrapper {
+        width: 100%;
+        /* O aspect-ratio que colocamos antes já garante a altura certa aqui! */
+    }
+
+    /* Footer */
+    footer p {
+        font-size: 14px;
+        text-align: center;
+    }
+}
+
+/* Ajuste para telas muito pequenas (iPhone SE, etc) */
+@media (max-width: 480px) {
+    .about-container .titulo-hype {
+        font-size: 28px;
+    }
+    
+    .nav {
+        display: none; /* Opcional: esconde o menu em telas mínimas para não quebrar o layout */
+    }
+}
